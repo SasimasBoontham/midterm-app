@@ -1,0 +1,23 @@
+AI Usage Report (Short)
+
+Project: Smart Class Check-in & Learning Reflection App (Flutter MVP)
+
+1) Parts assisted by AI
+- Helped set up the multi-screen Flutter app structure (Home, Check-in, Finish Class, Reflection, Login)
+- Helped implement core features: GPS verification, QR scanning, pre/post class forms, and local storage (SQLite/SharedPreferences)
+- Helped add login restriction for the @lamduan.mfu.ac.th domain, including logout/session handling
+- Helped improve UX/UI and align user flows with the assignment requirements
+- Helped fix code-level bugs (for example: setState after dispose, lint/control-flow issues, and error handling)
+- Helped add QR fallback behavior (manual input + generated QR)
+- Helped implement real classroom GPS pinning (current GPS/manual coordinates) and persistence
+- Helped run code quality checks with flutter analyze and flutter test
+
+2) Parts implemented by the developer
+- Defined the problem scope and finalized the project requirements
+- Provided course context and real-use constraints, and validated the target user flow
+- Performed real device testing (permissions, web run behavior, QR/GPS pinning checks)
+- Made final product decisions based on test results (for example: login policy and 120m radius)
+
+3) Summary
+AI was used as a coding, debugging, and prototyping assistant.
+The developer was responsible for requirement decisions, acceptance checks, and real-world validation.

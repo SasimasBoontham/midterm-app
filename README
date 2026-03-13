@@ -1,0 +1,104 @@
+# Smart Class Check-in & Learning Reflection App
+
+This repository contains a Flutter MVP for classroom attendance and learning reflection.
+
+The app validates class participation using three signals:
+- GPS location verification (geofence)
+- Classroom QR code scan
+- Pre-class and post-class reflection forms
+
+## Project Structure
+
+- `PRD.md`: Product requirements and scope
+- `AI Usage Report`: Short report of how AI was used in development
+- `smart_class_checkin/`: Flutter application source code
+
+## Main Features
+
+- Login gate restricted to organization emails ending with `@lamduan.mfu.ac.th`
+- Home, Check-in, Finish Class, and Reflection Engine screens
+- Real GPS verification against a classroom location and fixed radius (`120m`)
+- Classroom pinning from current GPS or manual latitude/longitude input
+- QR scan via camera with fallback options:
+  - manual text input
+  - generated QR preview from entered text
+- Local MVP storage:
+  - SQLite on mobile/desktop
+  - SharedPreferences on web
+
+## Installation
+
+### Prerequisites
+
+- Flutter SDK (stable)
+- Dart SDK (included with Flutter)
+- A target runtime (Chrome/web-server, Android emulator/device, iOS simulator/device)
+
+### Setup
+
+1. Go to the app folder:
+
+	cd smart_class_checkin
+
+2. Install dependencies:
+
+	flutter pub get
+
+3. Verify toolchain:
+
+	flutter doctor
+
+## Run
+
+### Option A: Web server
+
+cd smart_class_checkin
+flutter run -d web-server --web-hostname 127.0.0.1 --web-port 8084
+
+Then open:
+
+http://127.0.0.1:8084
+
+### Option B: Chrome (if available in `flutter devices`)
+
+cd smart_class_checkin
+flutter run -d chrome
+
+### Quality checks
+
+cd smart_class_checkin
+flutter analyze
+flutter test
+
+## Firebase Configuration Notes
+
+The current MVP works with local storage by default, but Firebase is still initialized in the app for future cloud integration.
+
+If you want full Firebase support:
+
+1. Create a Firebase project.
+2. Add your Flutter platforms in Firebase Console.
+3. Run from app root:
+
+	flutterfire configure
+
+4. Place generated platform config files:
+	- Android: `android/app/google-services.json`
+	- iOS: `ios/Runner/GoogleService-Info.plist`
+5. Enable Firestore in Firebase Console.
+
+For web, provide Firebase values via `--dart-define` when needed:
+- `FIREBASE_API_KEY`
+- `FIREBASE_APP_ID`
+- `FIREBASE_MESSAGING_SENDER_ID`
+- `FIREBASE_PROJECT_ID`
+- optional: `FIREBASE_AUTH_DOMAIN`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MEASUREMENT_ID`
+
+## Notes
+
+- Browser camera and location access require permission approval.
+- For deployed web apps, use HTTPS for reliable camera/location behavior.
+- QR JSON payload example:
+
+  {"sessionId":"WEEK5-SEC1","room":"SCI-402","issuedAt":"2026-03-13T06:40:00Z"}
+
